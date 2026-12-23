@@ -32,6 +32,9 @@ I design trusted data platforms that help businesses make better decisions. My w
 | [IoT Real-Time Analytics](projects/04-iot-real-time-analytics.md) | 1–5 Hz sensor data, Python analytics and Grafana monitoring |
 | [Telecom Cloud Data Migration](projects/05-telecom-cloud-migration.md) | Legacy-to-cloud migration and 60% query-performance improvement |
 | [Oil & Gas Enterprise Data Platform (Sample)](projects/06-oil-gas-enterprise-data-platform.md) | Sample/synthetic-data design: Databricks medallion, MDM golden records, governance and reconciliation |
+| [Data Quality & Reconciliation Framework](projects/07-data-quality-reconciliation-framework.md) | Reusable quality rules, control totals, quarantine and scorecards across SAP/MDG/EAM sources |
+| [Smart Workplace API Analytics](projects/08-smart-workplace-api-analytics.md) | API-driven integrations, engagement metrics and foundational data modelling |
+| [Telecom KPI & Forecasting Analytics](projects/09-telecom-kpi-forecasting-analytics.md) | KPI framework defined once, forecasting dashboards and 60% query-performance improvement |
 
 ## Experience highlights
 
