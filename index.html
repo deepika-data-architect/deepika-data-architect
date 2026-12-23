@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Deepika Krishnadu — Aspiring Data Architect and Senior Data Analyst in Bengaluru. Databricks lakehouse, dimensional modelling, MDM and data governance across oil & gas, telecom, IoT and smart workplace.">
+<link rel="icon" href="data:,">
+<title>Deepika Krishnadu — Data Architect Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaf0f3; --ink:#12222e; --muted:#4d6472;
+  --line:#d5dfe5; --navy:#0d2b3e; --navy2:#123a52; --teal:#0e7c7b; --teal-soft:#e0f0ef;
+  --copper:#c26a2d; --copper-soft:#f7e8da; --gold:#b8860b;
+  --shadow:0 10px 30px rgba(13,43,62,.10); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1620;--surface:#10222f;--surface2:#162d3d;--ink:#e8f1f5;--muted:#a7bfcc;
+  --line:#24404f;--navy:#0d2b3e;--teal:#2fb3b1;--teal-soft:#123a3a;--copper:#e08b4a;--copper-soft:#3a2817;
+  --shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:6px;padding:10px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.nav-name{font-weight:700;margin-right:auto;font-size:1.02rem;letter-spacing:-.01em}
+.nav-name span{color:var(--teal)}
+nav a.nl{color:var(--muted);text-decoration:none;font-weight:500;font-size:.93rem;padding:8px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+nav a.nl:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;
+  font-weight:600;text-decoration:none;font-size:.98rem;border:1.5px solid transparent;cursor:pointer;
+  font-family:inherit;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:#0a6564}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-nav{min-height:38px;padding:7px 16px;font-size:.92rem}
+.btn svg{flex:none}
+
+/* Hero */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 62%,#14505a 100%);color:#eef6f8}
+.hero-in{padding-top:56px;padding-bottom:48px;display:grid;gap:36px}
+@media(min-width:900px){.hero-in{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:72px;padding-bottom:64px}}
+.hero .loc{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:#8fd1cf;letter-spacing:.04em;margin:0 0 14px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.hero .role{font-size:clamp(1.12rem,3vw,1.4rem);font-weight:600;color:#ffd9ae;margin:0 0 16px}
+.hero .pitch{color:#c9dde6;max-width:36em;margin:0 0 26px;font-size:1.05rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{color:#eef6f8;border-color:rgba(255,255,255,.4)}
+.hero .btn-ghost:hover{border-color:#8fd1cf;color:#8fd1cf}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:22px}
+.hero-card h2{font-size:.82rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8fd1cf;margin:0 0 16px;font-weight:600}
+.flow{display:grid;gap:0}
+.flow-step{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:9px 14px;font-size:.94rem}
+.flow-step b{font-family:"IBM Plex Mono",monospace;font-size:.8rem;padding:2px 8px;border-radius:20px;flex:none}
+.f-bronze b{background:#7a4a21;color:#ffd9ae}.f-silver b{background:#5a6b74;color:#e8f1f5}.f-gold b{background:#8a6a10;color:#ffe9a8}
+.f-src b{background:#14505a;color:#a8e6e2}.f-bi b{background:#0e7c7b;color:#fff}
+.flow-arrow{text-align:center;color:#8fd1cf;line-height:1;padding:3px 0;font-size:.85rem}
+.gov{margin-top:14px;border:1px dashed rgba(143,209,207,.55);border-radius:10px;padding:9px 14px;font-size:.9rem;color:#c9dde6}
+.gov b{color:#8fd1cf}
+
+/* Metrics */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:-26px 0 0;position:relative;z-index:2}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.metric .num{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
+@media (prefers-color-scheme:dark){.metric .num{color:#8fd1cf}}
+.metric .lbl{color:var(--muted);font-size:.9rem;margin-top:4px;line-height:1.4}
+
+section{padding:52px 0 8px}
+.sec-head{margin-bottom:24px;max-width:44em}
+.sec-head .k{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);font-weight:600;margin:0 0 6px}
+h2.title{font-size:clamp(1.6rem,4vw,2.1rem);margin:0 0 8px;letter-spacing:-.015em;line-height:1.2}
+.sec-head p{color:var(--muted);margin:0}
+
+.about-grid{display:grid;gap:20px}
+@media(min-width:860px){.about-grid{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card p{margin:0 0 14px}.card p:last-child{margin-bottom:0}
+.what{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.what li{display:flex;gap:12px}
+.what .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--teal-soft);color:var(--teal);
+  display:flex;align-items:center;justify-content:center}
+.what b{display:block}
+.what span{color:var(--muted);font-size:.95rem}
+
+.skills{display:grid;gap:14px}
+@media(min-width:760px){.skills{grid-template-columns:1fr 1fr}}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill-group h3{margin:0 0 4px;font-size:1.08rem}
+.skill-group p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:.88rem;font-weight:500}
+.tag.hot{background:var(--teal-soft);border-color:transparent;color:var(--teal);font-weight:600}
+@media (prefers-color-scheme:dark){.tag.hot{color:#7fd8d5}}
+
+/* Projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:40px;padding:8px 16px;border-radius:20px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--muted);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.filters button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}}
+.proj-grid{display:grid;gap:14px}
+@media(min-width:700px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.proj-grid{grid-template-columns:1fr 1fr 1fr}.proj-grid.feat{grid-template-columns:1fr 1fr}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--teal);transform:translateY(-2px)}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.proj .domain{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--copper);font-weight:600}
+.proj .num{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+.proj h3{margin:0 0 8px;font-size:1.12rem;line-height:1.35}
+.proj p{margin:0 0 16px;color:var(--muted);font-size:.95rem;flex:1}
+.proj .tags{margin-bottom:16px}
+.proj .tag{font-size:.8rem;padding:3px 10px}
+.proj .open{font-weight:600;color:var(--teal);font-size:.93rem;display:inline-flex;gap:6px;align-items:center}
+.feat .proj{border-top:4px solid var(--teal)}
+.note{background:var(--copper-soft);border-radius:12px;padding:14px 18px;font-size:.93rem;margin-top:20px}
+.subhead{font-size:1.25rem;margin:34px 0 16px;letter-spacing:-.01em}
+
+/* Timeline */
+.timeline{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line);display:grid;gap:28px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--teal);border:3px solid var(--bg)}
+.tl-when{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--copper);font-weight:600}
+.tl-item h3{margin:2px 0 2px;font-size:1.15rem}
+.tl-item .org{color:var(--muted);font-weight:600;margin-bottom:8px}
+.tl-item ul{margin:0;padding-left:20px;color:var(--muted)}
+.tl-item li{margin-bottom:5px}
+.tl-item li b{color:var(--ink)}
+
+/* Education + summary */
+.edu{display:grid;gap:14px}
+@media(min-width:760px){.edu{grid-template-columns:repeat(3,1fr)}}
+.edu .card{padding:20px}
+.edu .deg{font-weight:700;font-size:1.05rem}
+.edu .where{color:var(--muted);font-size:.93rem}
+.edu .yr{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-weight:600;font-size:.88rem}
+.summary-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.summary-card h3{margin:0;font-size:1.3rem}
+.summary-card .sum-role{color:var(--teal);font-weight:600;margin:2px 0 16px}
+.summary-card ul{margin:0 0 18px;padding-left:20px;color:var(--muted)}
+.summary-card li{margin-bottom:6px}.summary-card li b{color:var(--ink)}
+.sum-actions{display:flex;gap:10px;flex-wrap:wrap}
+.copied{color:var(--teal);font-weight:600;align-self:center;display:none}
+
+/* Contact */
+.contact{background:linear-gradient(150deg,var(--navy),#14505a);color:#eef6f8;border-radius:20px;
+  padding:38px 28px;margin:52px 0 44px;text-align:center}
+.contact h2{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.015em}
+.contact p{color:#c9dde6;max-width:38em;margin:0 auto 26px}
+.contact .hero-ctas{justify-content:center}
+.contact .btn-ghost{color:#eef6f8;border-color:rgba(255,255,255,.45)}
+.contact .btn-ghost:hover{border-color:#8fd1cf;color:#8fd1cf}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+footer a{padding:6px 2px}
+@media(max-width:640px){nav a.nl{display:none}nav a.nl.keep{display:inline-flex}}
+@media print{nav,.filters,.sum-actions,.hero-ctas{display:none!important}body{background:#fff}section{padding:24px 0 4px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="nav-in">
+    <span class="nav-name">Deepika <span>Krishnadu</span></span>
+    <a class="nl" href="#about">About</a>
+    <a class="nl" href="#skills">Skills</a>
+    <a class="nl keep" href="#projects">Projects</a>
+    <a class="nl" href="#experience">Experience</a>
+    <a class="nl" href="#contact">Contact</a>
+    <a class="btn btn-primary btn-nav" href="https://github.com/deepika-data-architect" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="loc">BENGALURU, INDIA · OPEN TO DATA ARCHITECT ROLES</p>
+      <h1>Deepika Krishnadu</h1>
+      <p class="role">Data Architect / Business Solution Architect</p>
+      <p class="pitch">Senior Data Analyst with 7+ years across oil &amp; gas, telecom, IoT and smart workplace.
+        I design trusted data platforms — lakehouse architecture, dimensional models, master data and governance —
+        and I am especially interested in product-based oil &amp; gas and energy companies.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://github.com/deepika-data-architect" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          View my GitHub</a>
+        <a class="btn btn-ghost" href="mailto:deepikakrishnadu2026@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="#projects">See 12 projects</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="How I design a lakehouse platform">
+      <h2>How I design a data platform</h2>
+      <div class="flow">
+        <div class="flow-step f-src"><b>SOURCES</b> SAP · MDG · EAM · APIs · IoT sensors</div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step f-bronze"><b>BRONZE</b> Raw data, kept exactly as received</div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step f-silver"><b>SILVER</b> Cleaned, conformed, quality-checked</div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step f-gold"><b>GOLD</b> Business-ready dimensional models</div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step f-bi"><b>USE</b> Power BI · Grafana · business decisions</div>
+      </div>
+      <div class="gov"><b>Unity Catalog</b> governs every layer — access, lineage and audit in one place.</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="metrics" aria-label="Key results">
+    <div class="metric"><div class="num">7+ years</div><div class="lbl">Oil &amp; gas, telecom, IoT &amp; smart workplace</div></div>
+    <div class="metric"><div class="num">60%</div><div class="lbl">Faster complex queries — incl. 6,000+ line SQL</div></div>
+    <div class="metric"><div class="num">15%</div><div class="lbl">Less energy cost variance from IoT analytics</div></div>
+    <div class="metric"><div class="num">1–5 Hz</div><div class="lbl">High-frequency IoT sensor data analysed</div></div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><p class="k">About</p><h2 class="title">Trusted data, clear decisions</h2></div>
+    <div class="about-grid">
+      <div class="card">
+        <p>I design trusted data platforms that help businesses make better decisions. My work combines
+          <strong>data modelling, lakehouse architecture, master data management and data governance</strong> —
+          with hands-on domain experience in oil &amp; gas, telecom, IoT and smart workplaces.</p>
+        <p>Today I work as a Senior Data Analyst in an architecture-focused role: designing enterprise data
+          models, source-to-target mappings, and reusable data-quality and reconciliation frameworks across
+          SAP, MDG and asset-management systems.</p>
+        <p>My goal is a <strong>Data Architect / Business Solution Architect</strong> role, ideally in a
+          product-based oil &amp; gas or energy company, where good architecture directly improves operations.</p>
+      </div>
+      <div class="card">
+        <ul class="what">
+          <li><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+            <div><b>Data architecture &amp; modelling</b><span>Scalable data models and source-to-target mappings for enterprise data hubs.</span></div></li>
+          <li><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+            <div><b>Lakehouse platforms</b><span>Databricks, Delta Lake and Unity Catalog with medallion (Bronze–Silver–Gold) design.</span></div></li>
+          <li><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><b>Governance &amp; master data</b><span>Reusable data-quality, reconciliation and governance frameworks; SAP MDG and Profisee MDM.</span></div></li>
+          <li><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></span>
+            <div><b>Insights people use</b><span>Complex data turned into clear Power BI and Grafana dashboards for stakeholders.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><p class="k">Skills</p><h2 class="title">What I work with</h2>
+      <p>Grouped the way I use them on real projects — architecture first, tools in service of the design.</p></div>
+    <div class="skills">
+      <div class="skill-group"><h3>Architecture &amp; Modelling</h3>
+        <p>Designing how enterprise data fits together, and documenting it so teams can trust it.</p>
+        <div class="tags"><span class="tag hot">Dimensional modelling</span><span class="tag">Source-to-target mapping</span>
+        <span class="tag">Data harmonisation</span><span class="tag">Metadata management</span><span class="tag">ERD</span></div></div>
+      <div class="skill-group"><h3>Databricks Lakehouse</h3>
+        <p>Medallion architecture with governed, replayable pipelines and business-ready Gold models.</p>
+        <div class="tags"><span class="tag hot">Databricks</span><span class="tag hot">Delta Lake</span>
+        <span class="tag hot">Unity Catalog</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">Python</span></div></div>
+      <div class="skill-group"><h3>MDM &amp; Governance</h3>
+        <p>Golden records, quality rules and reconciliation that make one version of the truth real.</p>
+        <div class="tags"><span class="tag hot">SAP MDG</span><span class="tag hot">Profisee MDM</span>
+        <span class="tag">Data governance</span><span class="tag">Data quality</span><span class="tag">Reconciliation</span></div></div>
+      <div class="skill-group"><h3>Cloud &amp; BI</h3>
+        <p>Cloud data services and the dashboards business teams actually open every day.</p>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">GCP BigQuery</span>
+        <span class="tag hot">Power BI</span><span class="tag">Grafana</span><span class="tag">SQL performance tuning</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><p class="k">Projects</p><h2 class="title">12 portfolio projects on GitHub</h2>
+      <p>Each project is a full case study — the problem, my architecture approach, and what I learned.
+        Tap any card to read it on GitHub.</p></div>
+
+    <h3 class="subhead" style="margin-top:0">Featured projects</h3>
+    <div class="proj-grid feat" id="featured"></div>
+
+    <h3 class="subhead">All projects</h3>
+    <div class="filters" role="group" aria-label="Filter projects by area">
+      <button type="button" data-filter="all" aria-pressed="true">All 12</button>
+      <button type="button" data-filter="oil" aria-pressed="false">Oil &amp; Gas</button>
+      <button type="button" data-filter="lakehouse" aria-pressed="false">Lakehouse &amp; Governance</button>
+      <button type="button" data-filter="iot" aria-pressed="false">IoT</button>
+      <button type="button" data-filter="telecom" aria-pressed="false">Telecom</button>
+      <button type="button" data-filter="workplace" aria-pressed="false">Workplace &amp; Customer</button>
+    </div>
+    <div class="proj-grid" id="all-projects"></div>
+    <p class="note"><strong>Honest note:</strong> these are anonymised case studies based on my professional
+      experience. No confidential employer or client data, code or screenshots are included — example code
+      uses synthetic data only.</p>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><p class="k">Experience</p><h2 class="title">Where I have worked</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-when">OCT 2024 — PRESENT · BENGALURU</div>
+        <h3>Senior Data Analyst — Oil &amp; Gas Enterprise Data</h3>
+        <div class="org">Tech Mahindra</div>
+        <ul>
+          <li>Design data schemas, source-to-target mappings and integration logic for an enterprise data hub across <b>SAP, MDG and asset-management systems</b>.</li>
+          <li>Build reusable <b>data-quality, MDM and reconciliation frameworks</b> for asset, equipment and maintenance data.</li>
+          <li>Lead metadata analysis and data harmonisation with business, governance and engineering teams.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">JAN 2024 — OCT 2024 · BENGALURU</div>
+        <h3>Senior Data Analyst — Telecom Cloud Migration</h3>
+        <div class="org">Tech Mahindra</div>
+        <ul>
+          <li>Architected legacy-to-cloud telecom data migrations and analytics pipelines on <b>AWS</b>.</li>
+          <li>Improved query performance by <b>60%</b>, optimising complex <b>6,000+ line</b> production SQL queries.</li>
+          <li>Built standardised KPI frameworks and automated forecasting dashboards for executives.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">AUG 2020 — JAN 2024 · BENGALURU</div>
+        <h3>Senior Data Analyst — IoT Analytics</h3>
+        <div class="org">Encora</div>
+        <ul>
+          <li>Designed data lifecycle and metric architecture for real-time IoT products using <b>1–5 Hz</b> building and sensor data.</li>
+          <li>Built Python models and Grafana monitoring that found anomalies and reduced <b>energy cost variance by 15%</b>.</li>
+          <li>Mentored junior analysts on data structuring and visualisation best practices.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">JUN 2017 — MAR 2019 · BENGALURU</div>
+        <h3>Data Analyst — Smart Workplace</h3>
+        <div class="org">Smarten Spaces</div>
+        <ul>
+          <li>Developed <b>API-driven data integrations</b>, user-behaviour analytics and engagement metrics.</li>
+          <li>Led data cleaning, transformation and foundational data-modelling work with product and mobile teams.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><p class="k">Education</p><h2 class="title">Education</h2></div>
+    <div class="edu">
+      <div class="card"><div class="yr">2022</div><div class="deg">MSc, Data Science</div><div class="where">Simplilearn</div></div>
+      <div class="card"><div class="yr">2015</div><div class="deg">MSc, Computer Science</div><div class="where">Periyar University</div></div>
+      <div class="card"><div class="yr">2013</div><div class="deg">BSc, Computer Science</div><div class="where">Periyar University</div></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head"><p class="k">For recruiters</p><h2 class="title">Résumé summary</h2>
+      <p>The short version — copy it, download it, or print this page.</p></div>
+    <div class="summary-card" id="summary-card">
+      <h3>Deepika Krishnadu</h3>
+      <p class="sum-role">Aspiring Data Architect / Business Solution Architect · Senior Data Analyst · Bengaluru, India</p>
+      <ul>
+        <li><b>7+ years</b> across oil &amp; gas, telecom, IoT and smart workplace domains.</li>
+        <li>Enterprise data modelling, source-to-target mapping and metadata harmonisation across <b>SAP, MDG and asset-management</b> systems.</li>
+        <li>Lakehouse design with <b>Databricks, Delta Lake and Unity Catalog</b>; PySpark, SQL and Python.</li>
+        <li>Master data and governance with <b>SAP MDG and Profisee MDM</b>; reusable data-quality and reconciliation frameworks.</li>
+        <li>Cloud and BI: <b>AWS, GCP BigQuery, Power BI, Grafana</b>.</li>
+        <li>Results: <b>60%</b> query-performance improvement (6,000+ line queries), <b>15%</b> lower energy cost variance, <b>1–5 Hz</b> IoT analytics.</li>
+        <li>Education: MSc Data Science (2022), MSc Computer Science (2015), BSc Computer Science (2013).</li>
+        <li>Portfolio: github.com/deepika-data-architect · Email: deepikakrishnadu2026@gmail.com</li>
+      </ul>
+      <div class="sum-actions">
+        <button class="btn btn-primary" type="button" id="download-summary">Download summary (.txt)</button>
+        <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button>
+        <span class="copied" id="copied-msg" role="status">Copied ✓</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Let’s talk about data architecture</h2>
+    <p>I am looking for Data Architect / Business Solution Architect opportunities — especially in
+      product-based oil &amp; gas and energy companies. My full portfolio, with all 12 projects and
+      sample code, is on GitHub.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/deepika-data-architect" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        github.com/deepika-data-architect</a>
+      <a class="btn btn-ghost" href="mailto:deepikakrishnadu2026@gmail.com">deepikakrishnadu2026@gmail.com</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Deepika Krishnadu · Bengaluru, India</span>
+    <span><a href="https://github.com/deepika-data-architect" target="_blank" rel="noopener">GitHub portfolio</a>
+      · <a href="mailto:deepikakrishnadu2026@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+<script>
+var REPO = "https://github.com/deepika-data-architect/deepika-data-architect/blob/main/projects/";
+var PROJECTS = [
+ {n:"01",cat:"oil",domain:"Oil & Gas",file:"01-oil-gas-enterprise-data-hub.md",feat:true,
+  title:"Oil & Gas Enterprise Data Hub",
+  desc:"One trusted view of asset and operational data across SAP, MDG and asset-management systems — harmonised model, mapping contracts and reconciliation on every load.",
+  tags:["Dimensional modelling","SAP MDG","SQL","Power BI"]},
+ {n:"02",cat:"lakehouse",domain:"Lakehouse",file:"02-databricks-lakehouse.md",feat:true,
+  title:"Databricks Lakehouse Architecture",
+  desc:"Bronze–Silver–Gold medallion design on Delta Lake, governed end to end by Unity Catalog — replayable, auditable and ready for reporting and analytics.",
+  tags:["Databricks","Delta Lake","Unity Catalog","PySpark"]},
+ {n:"03",cat:"lakehouse",domain:"MDM & Governance",file:"03-mdm-governance-framework.md",
+  title:"MDM & Data Governance Framework",
+  desc:"Golden-record concepts, data-quality rules and stewardship that turn master data into something the whole business can trust.",
+  tags:["SAP MDG","Profisee MDM","Data governance","SQL"]},
+ {n:"04",cat:"iot",domain:"IoT",file:"04-iot-real-time-analytics.md",
+  title:"IoT Real-Time Analytics",
+  desc:"High-frequency 1–5 Hz sensor and building-utilisation data, analysed in Python and monitored in Grafana to cut energy cost variance by 15%.",
+  tags:["Python","Grafana","GCP BigQuery","SQL"]},
+ {n:"05",cat:"telecom",domain:"Telecom",file:"05-telecom-cloud-migration.md",
+  title:"Telecom Cloud Data Migration",
+  desc:"Legacy-to-cloud migration on AWS with a 60% query-performance improvement on complex production SQL.",
+  tags:["AWS","SQL","Python","Power BI"]},
+ {n:"06",cat:"oil",domain:"Oil & Gas · Sample",file:"06-oil-gas-enterprise-data-platform.md",feat:true,
+  title:"Oil & Gas Enterprise Data Platform",
+  desc:"A complete sample design with synthetic data: Databricks medallion layers, MDM golden records, governance and reconciliation working together.",
+  tags:["Databricks","Unity Catalog","Profisee MDM","PySpark"]},
+ {n:"07",cat:"lakehouse",domain:"Data Quality",file:"07-data-quality-reconciliation-framework.md",feat:true,
+  title:"Data Quality & Reconciliation Framework",
+  desc:"Reusable quality rules, control totals, quarantine and scorecards across SAP, MDG and asset sources — so bad data is caught, not reported.",
+  tags:["SQL","Python","SAP MDG","Power BI"]},
+ {n:"08",cat:"workplace",domain:"Smart Workplace",file:"08-smart-workplace-api-analytics.md",
+  title:"Smart Workplace API Analytics",
+  desc:"API-driven integrations and engagement metrics for workplace automation, built on clean foundational data models.",
+  tags:["Python","SQL","Dimensional modelling"]},
+ {n:"09",cat:"telecom",domain:"Telecom",file:"09-telecom-kpi-forecasting-analytics.md",
+  title:"Telecom KPI & Forecasting Analytics",
+  desc:"A KPI framework defined once and reused everywhere, with forecasting dashboards — and 60% faster queries underneath.",
+  tags:["AWS","SQL","Python","Dimensional modelling"]},
+ {n:"10",cat:"workplace",domain:"Customer",file:"10-customer-behaviour-analytics.md",
+  title:"Customer Behaviour Analytics",
+  desc:"Behaviour segmentation, funnel and retention thinking built from a clean event model instead of scattered reports.",
+  tags:["SQL","Python","Power BI"]},
+ {n:"11",cat:"iot",domain:"IoT",file:"11-iot-device-analysis.md",
+  title:"IoT Device Analysis",
+  desc:"Device health, anomaly checks and utilisation-versus-energy analysis on 1–5 Hz device data.",
+  tags:["Python","PySpark","Grafana","GCP BigQuery"]},
+ {n:"12",cat:"oil",domain:"Oil & Gas · Metadata",file:"12-metadata-harmonisation-source-to-target.md",
+  title:"Metadata Harmonisation & Source-to-Target Mapping",
+  desc:"Harmonised definitions and mapping contracts across SAP, MDG and asset sources — every field documented with rule and owner.",
+  tags:["Dimensional modelling","SAP MDG","Profisee MDM","Data governance"]}
+];
+
+function card(p){
+  var tags = p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  return '<a class="proj" data-cat="'+p.cat+'" href="'+REPO+p.file+'" target="_blank" rel="noopener">'
+    + '<span class="top"><span class="domain">'+p.domain+'</span><span class="num">'+p.n+' / 12</span></span>'
+    + '<h3>'+p.title+'</h3><p>'+p.desc+'</p>'
+    + '<span class="tags">'+tags+'</span>'
+    + '<span class="open">Read on GitHub <span aria-hidden="true">→</span></span></a>';
+}
+document.getElementById("featured").innerHTML =
+  PROJECTS.filter(function(p){return p.feat;}).map(card).join("");
+document.getElementById("all-projects").innerHTML = PROJECTS.map(card).join("");
+
+var buttons = document.querySelectorAll(".filters button");
+buttons.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    buttons.forEach(function(b){b.setAttribute("aria-pressed","false");});
+    btn.setAttribute("aria-pressed","true");
+    var f = btn.getAttribute("data-filter");
+    document.querySelectorAll("#all-projects .proj").forEach(function(el){
+      el.style.display = (f === "all" || el.getAttribute("data-cat") === f) ? "" : "none";
+    });
+  });
+});
+
+var SUMMARY = [
+"Deepika Krishnadu",
+"Aspiring Data Architect / Business Solution Architect | Senior Data Analyst | Bengaluru, India",
+"",
+"- 7+ years across oil & gas, telecom, IoT and smart workplace domains.",
+"- Enterprise data modelling, source-to-target mapping and metadata harmonisation across SAP, MDG and asset-management systems.",
+"- Lakehouse design with Databricks, Delta Lake and Unity Catalog; PySpark, SQL and Python.",
+"- Master data and governance with SAP MDG and Profisee MDM; reusable data-quality and reconciliation frameworks.",
+"- Cloud and BI: AWS, GCP BigQuery, Power BI, Grafana.",
+"- Results: 60% query-performance improvement (6,000+ line queries), 15% lower energy cost variance, 1-5 Hz IoT analytics.",
+"- Education: MSc Data Science (2022), MSc Computer Science (2015), BSc Computer Science (2013).",
+"",
+"Portfolio: https://github.com/deepika-data-architect",
+"Email: deepikakrishnadu2026@gmail.com"
+].join("\n");
+
+document.getElementById("download-summary").addEventListener("click", function(){
+  var blob = new Blob([SUMMARY], {type:"text/plain"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "deepika-krishnadu-summary.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 2000);
+});
+document.getElementById("copy-summary").addEventListener("click", function(){
+  var msg = document.getElementById("copied-msg");
+  function done(){ msg.style.display = "inline"; setTimeout(function(){msg.style.display="none";}, 2500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(SUMMARY).then(done, done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
