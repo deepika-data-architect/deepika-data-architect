@@ -31,6 +31,7 @@ I design trusted data platforms that help businesses make better decisions. My w
 | [MDM & Data Governance Framework](projects/03-mdm-governance-framework.md) | Golden record concepts, data quality, stewardship and trust |
 | [IoT Real-Time Analytics](projects/04-iot-real-time-analytics.md) | 1–5 Hz sensor data, Python analytics and Grafana monitoring |
 | [Telecom Cloud Data Migration](projects/05-telecom-cloud-migration.md) | Legacy-to-cloud migration and 60% query-performance improvement |
+| [Oil & Gas Enterprise Data Platform (Sample)](projects/06-oil-gas-enterprise-data-platform.md) | Sample/synthetic-data design: Databricks medallion, MDM golden records, governance and reconciliation |
 
 ## Experience highlights
 
