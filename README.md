@@ -35,6 +35,9 @@ I design trusted data platforms that help businesses make better decisions. My w
 | [Data Quality & Reconciliation Framework](projects/07-data-quality-reconciliation-framework.md) | Reusable quality rules, control totals, quarantine and scorecards across SAP/MDG/EAM sources |
 | [Smart Workplace API Analytics](projects/08-smart-workplace-api-analytics.md) | API-driven integrations, engagement metrics and foundational data modelling |
 | [Telecom KPI & Forecasting Analytics](projects/09-telecom-kpi-forecasting-analytics.md) | KPI framework defined once, forecasting dashboards and 60% query-performance improvement |
+| [Customer Behaviour Analytics](projects/10-customer-behaviour-analytics.md) | Behaviour segmentation, funnel and retention thinking from a clean event model |
+| [IoT Device Analysis](projects/11-iot-device-analysis.md) | Device health, anomaly checks and utilisation vs energy at 1–5 Hz |
+| [Metadata Harmonisation & Source-to-Target Mapping](projects/12-metadata-harmonisation-source-to-target.md) | Harmonised definitions and mapping contracts across SAP, MDG and EAM sources |
 
 ## Experience highlights
 
